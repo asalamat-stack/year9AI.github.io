@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Year 9 AI Revision Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:white;
+margin:0;
+text-align:center;
+}
+
+header{
+background:linear-gradient(90deg,#2ecc71,#8e44ad);
+color:white;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+.container{
+max-width:750px;
+margin:auto;
+padding:30px;
+}
+
+.score{
+font-size:20px;
+margin-bottom:10px;
+}
+
+.progress{
+font-size:16px;
+margin-bottom:20px;
+color:#666;
+}
+
+.question{
+font-size:22px;
+margin:20px 0;
+color:black;
+}
+
+.option{
+display:block;
+width:100%;
+margin:10px 0;
+padding:14px;
+font-size:16px;
+border-radius:10px;
+border:2px solid #8e44ad;
+background:white;
+color:black;
+cursor:pointer;
+}
+
+.option:hover{
+background:#f4ecff;
+}
+
+.correct{
+background:#c8f7c5 !important;
+border-color:#2ecc71 !important;
+}
+
+.wrong{
+background:#ffd6d6 !important;
+border-color:red !important;
+}
+
+button{
+padding:12px 22px;
+font-size:16px;
+margin-top:15px;
+border-radius:10px;
+border:none;
+background:#2ecc71;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Year 9 AI Revision Quiz
+</header>
+
+<div class="container">
+
+<div class="score">
+Score: <span id="score">0</span>
+</div>
+
+<div class="progress">
+Remaining Questions: <span id="remaining">0</span>
+</div>
+
+<div class="question" id="question"></div>
+
+<div id="answers"></div>
+
+<button onclick="nextQuestion()">Next</button>
+<button onclick="restartQuiz()">Restart</button>
+
+</div>
+
+<script>
+
+/* ==========================
+QUESTION BANK
+========================== */
+
+const questions = [
+
+{q:"What does AI stand for?",o:["Artificial Intelligence","Automatic Internet","Advanced Input"],a:0},
+
+{q:"What is Artificial Intelligence?",o:["Computers performing tasks that normally need human intelligence","A type of keyboard","A computer virus"],a:0},
+
+{q:"Which of these is an example of AI?",o:["Voice assistants like Siri","A pencil","A USB cable"],a:0},
+
+{q:"What is machine learning?",o:["Computers learning from data","Humans fixing computers","Typing faster"],a:0},
+
+{q:"Machine learning improves by using?",o:["Data and experience","Paper files","Ink cartridges"],a:0},
+
+{q:"What is pattern recognition?",o:["Finding patterns in data","Printing documents","Deleting files"],a:0},
+
+{q:"Facial recognition uses?",o:["Pattern recognition","Speakers","Projectors"],a:0},
+
+{q:"Which device commonly uses facial recognition?",o:["Smartphone","Printer","Scanner"],a:0},
+
+{q:"What is voice recognition?",o:["A computer recognising spoken words","A monitor displaying sound","Typing on a keyboard"],a:0},
+
+{q:"Streaming services recommend films using?",o:["AI algorithms","Printers","USB cables"],a:0},
+
+{q:"What is a chatbot?",o:["A program that talks to users","A computer mouse","A storage device"],a:0},
+
+{q:"Self-driving cars use AI to?",o:["Detect roads and obstacles","Print maps","Store paper files"],a:0},
+
+{q:"What is data?",o:["Information used by computers","A monitor","A keyboard"],a:0},
+
+{q:"Why is lots of data important for AI?",o:["It helps AI learn better","It slows computers","It removes software"],a:0},
+
+{q:"What is the Turing Test?",o:["A test to see if a machine acts like a human","A typing test","An internet speed test"],a:0},
+
+{q:"Who created the Turing Test?",o:["Alan Turing","Bill Gates","Steve Jobs"],a:0},
+
+{q:"If a computer passes the Turing Test it means?",o:["People cannot easily tell it is a machine","It becomes a robot","It shuts down"],a:0},
+
+{q:"Which of these could use machine learning?",o:["Spam email filters","Paper notebooks","Desk lamps"],a:0},
+
+{q:"What is one risk of AI?",o:["Incorrect decisions","Better organisation","Faster searching"],a:0},
+
+{q:"AI can help people by?",o:["Automating tasks","Removing electricity","Stopping the internet"],a:0}
+
+];
+
+/* ======================
+QUIZ ENGINE
+====================== */
+
+let pool=[];
+let score=0;
+let current;
+
+const qEl=document.getElementById("question");
+const aEl=document.getElementById("answers");
+const scoreEl=document.getElementById("score");
+const remainEl=document.getElementById("remaining");
+
+function startQuiz(){
+
+    pool=[...questions];
+
+    score=0;
+    scoreEl.innerText=score;
+
+    nextQuestion();
+}
+
+function nextQuestion(){
+
+    if(pool.length===0){
+        qEl.innerText="All questions answered correctly! 🎉";
+        aEl.innerHTML="";
+        remainEl.innerText=0;
+        return;
+    }
+
+    current=pool[Math.floor(Math.random()*pool.length)];
+    qEl.innerText=current.q;
+    aEl.innerHTML="";
+    remainEl.innerText=pool.length;
+
+    let answers=current.o.map((text,index)=>({
+        text:text,
+        correct:index===current.a
+    }));
+
+    answers.sort(()=>Math.random()-0.5);
+
+    answers.forEach(ans=>{
+        let btn=document.createElement("button");
+        btn.className="option";
+        btn.innerText=ans.text;
+        btn.onclick=()=>answer(ans.correct,btn);
+        aEl.appendChild(btn);
+    });
+}
+
+function answer(correct,btn){
+
+    let buttons=document.querySelectorAll(".option");
+    buttons.forEach(b=>b.disabled=true);
+
+    if(correct){
+
+        btn.classList.add("correct");
+
+        score++;
+        scoreEl.innerText=score;
+
+        pool=pool.filter(q=>q!==current);
+
+    } else{
+
+        btn.classList.add("wrong");
+
+        buttons.forEach(b=>{
+            if(b.innerText===current.o[current.a]){
+                b.classList.add("correct");
+            }
+        });
+    }
+}
+
+function restartQuiz(){
+    startQuiz();
+}
+
+startQuiz();
+
+</script>
+
+</body>
+</html>
