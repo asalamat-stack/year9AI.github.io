@@ -1,35 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Year 9 AI Revision Quiz</title>
 
 <style>
 
 body{
-font-family:Arial;
-background:white;
+font-family:Arial,sans-serif;
+background:#f5f7fb;
 margin:0;
 text-align:center;
 }
 
 header{
-background:linear-gradient(90deg,#2ecc71,#8e44ad);
+background:linear-gradient(135deg,#2ecc71,#8e44ad);
 color:white;
-padding:20px;
-font-size:28px;
+padding:25px;
+font-size:32px;
 font-weight:bold;
+letter-spacing:1px;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
 }
 
 .container{
 max-width:750px;
-margin:auto;
+margin:40px auto;
 padding:30px;
+background:white;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
 }
 
 .score{
-font-size:20px;
+font-size:22px;
 margin-bottom:10px;
+font-weight:bold;
 }
 
 .progress{
@@ -39,26 +47,29 @@ color:#666;
 }
 
 .question{
-font-size:22px;
-margin:20px 0;
+font-size:24px;
+margin:25px 0;
 color:black;
+line-height:1.4;
 }
 
 .option{
 display:block;
 width:100%;
-margin:10px 0;
-padding:14px;
+margin:12px 0;
+padding:15px;
 font-size:16px;
-border-radius:10px;
+border-radius:12px;
 border:2px solid #8e44ad;
 background:white;
 color:black;
 cursor:pointer;
+transition:0.2s;
 }
 
 .option:hover{
 background:#f4ecff;
+transform:translateY(-2px);
 }
 
 .correct{
@@ -71,19 +82,69 @@ background:#ffd6d6 !important;
 border-color:red !important;
 }
 
+.controls{
+margin-top:20px;
+}
+
 button{
 padding:12px 22px;
 font-size:16px;
-margin-top:15px;
+margin:8px;
 border-radius:10px;
 border:none;
 background:#2ecc71;
 color:white;
 cursor:pointer;
+transition:0.2s;
 }
 
 button:hover{
 opacity:0.9;
+transform:translateY(-1px);
+}
+
+button:disabled{
+opacity:0.5;
+cursor:not-allowed;
+}
+
+.progress-bar{
+width:100%;
+height:20px;
+background:#ddd;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#2ecc71,#8e44ad);
+transition:0.3s;
+}
+
+@media(max-width:600px){
+
+header{
+font-size:24px;
+padding:20px;
+}
+
+.container{
+margin:20px;
+padding:20px;
+}
+
+.question{
+font-size:20px;
+}
+
+.option{
+font-size:15px;
+padding:13px;
+}
+
 }
 
 </style>
@@ -105,12 +166,23 @@ Score: <span id="score">0</span>
 Remaining Questions: <span id="remaining">0</span>
 </div>
 
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+
 <div class="question" id="question"></div>
 
 <div id="answers"></div>
 
-<button onclick="nextQuestion()">Next</button>
-<button onclick="restartQuiz()">Restart</button>
+<div class="controls">
+<button id="nextBtn" onclick="nextQuestion()" disabled>
+Next Question
+</button>
+
+<button onclick="restartQuiz()">
+Restart Quiz
+</button>
+</div>
 
 </div>
 
@@ -160,7 +232,91 @@ const questions = [
 
 {q:"What is one risk of AI?",o:["Incorrect decisions","Better organisation","Faster searching"],a:0},
 
-{q:"AI can help people by?",o:["Automating tasks","Removing electricity","Stopping the internet"],a:0}
+{q:"AI can help people by?",o:["Automating tasks","Removing electricity","Stopping the internet"],a:0},
+
+/* ==========================
+NEW QUESTIONS
+========================== */
+
+{q:"Which of these is NOT AI?",o:["A calculator doing sums","A voice assistant","Face unlock on phones"],a:0},
+
+{q:"AI systems often learn from?",o:["Large amounts of data","Paint brushes","Paper clips"],a:0},
+
+{q:"What does facial recognition identify?",o:["People’s faces","Keyboard letters","WiFi signals"],a:0},
+
+{q:"Pattern recognition helps computers?",o:["Find similarities in data","Charge batteries","Print photos"],a:0},
+
+{q:"Voice assistants use AI to?",o:["Understand speech","Wash clothes","Fix screens"],a:0},
+
+{q:"Machine learning allows computers to?",o:["Improve from experience","Grow bigger","Use less electricity"],a:0},
+
+{q:"What is an algorithm?",o:["A set of instructions","A computer screen","A phone charger"],a:0},
+
+{q:"Which company uses AI recommendations?",o:["Netflix","Notebook makers","Pencil factories"],a:0},
+
+{q:"Data analysis means?",o:["Looking at information to find patterns","Breaking computers","Deleting apps"],a:0},
+
+{q:"AI can be used in hospitals to?",o:["Help doctors analyse scans","Paint walls","Charge phones"],a:0},
+
+{q:"A self-driving car needs AI to?",o:["Make decisions on roads","Play music","Open windows"],a:0},
+
+{q:"What is a possible problem with AI?",o:["It can make mistakes","It always sleeps","It needs paper"],a:0},
+
+{q:"AI ethics is about?",o:["Making sure AI is used fairly","Building keyboards","Repairing printers"],a:0},
+
+{q:"Why is fairness important in AI?",o:["AI should not treat people unfairly","It makes computers heavier","It changes screen colours"],a:0},
+
+{q:"What could happen if AI uses bad data?",o:["It may give unfair results","It becomes invisible","It deletes the internet"],a:0},
+
+{q:"What is privacy?",o:["Keeping personal information safe","A type of monitor","Computer speed"],a:0},
+
+{q:"Why are some people worried about facial recognition?",o:["It could invade privacy","It uses too much paper","It stops WiFi"],a:0},
+
+{q:"AI ethics tries to stop?",o:["Harm and unfairness","Homework","Electricity"],a:0},
+
+{q:"Which job may use AI tools?",o:["Doctors","Teachers","Both of these"],a:2},
+
+{q:"AI can help businesses by?",o:["Saving time","Making food taste better","Fixing roads"],a:0},
+
+{q:"Which is an example of data?",o:["Test scores","A chair","A ruler"],a:0},
+
+{q:"What does a chatbot do?",o:["Answers questions automatically","Repairs computers","Prints documents"],a:0},
+
+{q:"Why do online shops suggest products?",o:["AI studies your interests","The keyboard chooses","The monitor decides"],a:0},
+
+{q:"Which of these uses pattern recognition?",o:["Fingerprint unlocking","A paper notebook","A desk"],a:0},
+
+{q:"What does machine learning need to train?",o:["Examples and data","Glue sticks","Posters"],a:0},
+
+{q:"What is one benefit of AI?",o:["It can complete tasks quickly","It removes the internet","It stops computers working"],a:0},
+
+{q:"What is one danger of AI?",o:["Bias and unfair decisions","Too much handwriting","Broken pencils"],a:0},
+
+{q:"Bias in AI means?",o:["The AI is unfair to some people","The computer is too small","The internet is slow"],a:0},
+
+{q:"The Turing Test checks if?",o:["A machine seems human","A computer is fast","WiFi is working"],a:0},
+
+{q:"Who was Alan Turing?",o:["A computer scientist","A footballer","An astronaut"],a:0},
+
+{q:"AI assistants like Siri use?",o:["Voice recognition","Paper files","Projectors"],a:0},
+
+{q:"Why do AI systems need updates?",o:["To improve accuracy","To become colourful","To print paper"],a:0},
+
+{q:"What is accuracy in AI?",o:["Giving correct results","Computer brightness","Internet speed"],a:0},
+
+{q:"What type of information can AI analyse?",o:["Images and text","Only pencils","Only paper"],a:0},
+
+{q:"Which is an example of ethical AI?",o:["AI that treats everyone fairly","AI that steals data","AI that spreads lies"],a:0},
+
+{q:"AI can sometimes replace?",o:["Repetitive jobs","Sunlight","Electricity"],a:0},
+
+{q:"What should humans do with AI decisions?",o:["Check they are correct","Ignore them always","Delete computers"],a:0},
+
+{q:"Which subject helped create AI?",o:["Computer Science","Cooking","Art"],a:0},
+
+{q:"What does a recommendation system do?",o:["Suggests things you may like","Builds computers","Deletes files"],a:0},
+
+{q:"AI can recognise photos using?",o:["Pattern recognition","Paint","Speakers"],a:0}
 
 ];
 
@@ -168,83 +324,159 @@ const questions = [
 QUIZ ENGINE
 ====================== */
 
-let pool=[];
-let score=0;
+let pool = [];
+let score = 0;
 let current;
+let answered = false;
 
-const qEl=document.getElementById("question");
-const aEl=document.getElementById("answers");
-const scoreEl=document.getElementById("score");
-const remainEl=document.getElementById("remaining");
+const qEl = document.getElementById("question");
+const aEl = document.getElementById("answers");
+const scoreEl = document.getElementById("score");
+const remainEl = document.getElementById("remaining");
+const nextBtn = document.getElementById("nextBtn");
+const progressFill = document.getElementById("progressFill");
 
 function startQuiz(){
 
-    pool=[...questions];
+pool = [...questions];
 
-    score=0;
-    scoreEl.innerText=score;
+score = 0;
 
-    nextQuestion();
+scoreEl.innerText = score;
+
+current = null;
+
+answered = true;
+
+updateProgress();
+
+nextQuestion();
+
+}
+
+function updateProgress(){
+
+let completed = questions.length - pool.length;
+
+let percent = (completed / questions.length) * 100;
+
+progressFill.style.width = percent + "%";
+
 }
 
 function nextQuestion(){
 
-    if(pool.length===0){
-        qEl.innerText="All questions answered correctly! 🎉";
-        aEl.innerHTML="";
-        remainEl.innerText=0;
-        return;
-    }
+if(current && !answered){
+return;
+}
 
-    current=pool[Math.floor(Math.random()*pool.length)];
-    qEl.innerText=current.q;
-    aEl.innerHTML="";
-    remainEl.innerText=pool.length;
+if(pool.length === 0){
 
-    let answers=current.o.map((text,index)=>({
-        text:text,
-        correct:index===current.a
-    }));
+let percent = Math.round((score / questions.length) * 100);
 
-    answers.sort(()=>Math.random()-0.5);
+qEl.innerHTML = `
+Quiz Complete! 🎉
+<br><br>
+Final Score: ${score}/${questions.length}
+<br>
+Percentage: ${percent}%
+`;
 
-    answers.forEach(ans=>{
-        let btn=document.createElement("button");
-        btn.className="option";
-        btn.innerText=ans.text;
-        btn.onclick=()=>answer(ans.correct,btn);
-        aEl.appendChild(btn);
-    });
+aEl.innerHTML = "";
+
+remainEl.innerText = 0;
+
+nextBtn.disabled = true;
+
+progressFill.style.width = "100%";
+
+return;
+
+}
+
+answered = false;
+
+nextBtn.disabled = true;
+
+current = pool[Math.floor(Math.random() * pool.length)];
+
+qEl.innerText = current.q;
+
+aEl.innerHTML = "";
+
+remainEl.innerText = pool.length;
+
+updateProgress();
+
+let answers = current.o.map((text,index)=>({
+text:text,
+correct:index===current.a
+}));
+
+answers.sort(()=>Math.random()-0.5);
+
+answers.forEach(ans=>{
+
+let btn = document.createElement("button");
+
+btn.className = "option";
+
+btn.innerText = ans.text;
+
+btn.onclick = ()=>answer(ans.correct,btn);
+
+aEl.appendChild(btn);
+
+});
+
 }
 
 function answer(correct,btn){
 
-    let buttons=document.querySelectorAll(".option");
-    buttons.forEach(b=>b.disabled=true);
+if(answered){
+return;
+}
 
-    if(correct){
+answered = true;
 
-        btn.classList.add("correct");
+nextBtn.disabled = false;
 
-        score++;
-        scoreEl.innerText=score;
+let buttons = document.querySelectorAll(".option");
 
-        pool=pool.filter(q=>q!==current);
+buttons.forEach(b=>b.disabled=true);
 
-    } else{
+if(correct){
 
-        btn.classList.add("wrong");
+btn.classList.add("correct");
 
-        buttons.forEach(b=>{
-            if(b.innerText===current.o[current.a]){
-                b.classList.add("correct");
-            }
-        });
-    }
+score++;
+
+scoreEl.innerText = score;
+
+pool = pool.filter(q=>q!==current);
+
+} else {
+
+btn.classList.add("wrong");
+
+buttons.forEach(b=>{
+
+if(b.innerText === current.o[current.a]){
+b.classList.add("correct");
+}
+
+});
+
+}
+
+updateProgress();
+
 }
 
 function restartQuiz(){
-    startQuiz();
+
+startQuiz();
+
 }
 
 startQuiz();
